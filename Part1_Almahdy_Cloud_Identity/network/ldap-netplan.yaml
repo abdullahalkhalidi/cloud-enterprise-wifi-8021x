@@ -1,0 +1,6 @@
+network:
+  ethernets:
+    ens33:
+      addresses:
+        - 10.0.2.10/24
+  version: 2
