@@ -1,0 +1,28 @@
+# Key FreeRADIUS 3.2.8 Configuration Changes (Abdallah Mohammed)
+
+1. /etc/freeradius/3.0/mods-enabled/eap:
+   - Outer eap { default_eap_type = ttls }
+   - tls-config tls-common {
+         private_key_file = "/etc/freeradius/3.0/certs/server.key"
+         certificate_file = "/etc/freeradius/3.0/certs/server.crt"
+         ca_file = "/etc/freeradius/3.0/certs/ca.pem"
+         # private_key_password disabled (unencrypted server.key)
+     }
+   - ttls {
+         tls = "tls-common"
+         default_eap_type = pap
+         use_tunneled_reply = yes
+         virtual_server = "inner-tunnel"
+     }
+
+2. /etc/freeradius/3.0/sites-enabled/default & sites-enabled/inner-tunnel:
+   - Inside authorize { ... } directly after -ldap:
+     if ((ok || updated) && User-Password && !control:Auth-Type) {
+         update control {
+             &Auth-Type := LDAP
+         }
+     }
+   - Inside authenticate { ... }:
+     Auth-Type LDAP {
+         ldap
+     }
