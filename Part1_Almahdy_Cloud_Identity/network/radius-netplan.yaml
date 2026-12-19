@@ -1,8 +1,0 @@
-network:
-  ethernets:
-    ens33:
-      dhcp4: true
-    ens37:
-      addresses:
-        - 10.0.2.1/24
-  version: 2
